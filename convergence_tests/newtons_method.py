@@ -3,7 +3,7 @@ import torch
 class NewtonsMethod:
     """
         Class that holds a set of points and a surrogate.
-        It's able to aply newton's method to those points on the surrogate.
+        It's able to apply newton's method to those points on the surrogate.
         The surrogate just needs to be a differentiable function taking and returning torch tensors.
     """
     def __init__(self, surrogate, points = None, epsilon=1e-9):
@@ -40,14 +40,10 @@ class NewtonsMethod:
     def step(self):
         # get y values and gradients at all points
         y, y_grad = self.val_gradient_at(self.points)
-        # Find the sign of all gradient values
-        sign_mask = ((y_grad > 0) * 2 - 1).type(y_grad.dtype)
-        # set the sign of epsilon to match the value it is added to
-        y_grad = y_grad + self.epsilon * sign_mask
-        # n is dimensionality of the inputs
-        n = self.points.shape[1]
-        # multi dimensional newtons method using the moore penrose inverse of the gradient
-        self.points = self.points - torch.mul(torch.div(1, n * y_grad), y)
+        # compute magnitudes of gradients, adding epsilon to not divide by zero 
+        y_grad_mags = torch.sum(y_grad ** 2, dim=1, keepdim=True) + self.epsilon
+        # multi-dimensional newtons method using the moore penrose inverse of the gradient (v^-1 = 1/|v|^2 * v^T)
+        self.points = self.points - torch.mul(torch.div(1, y_grad_mags), y_grad) * y
         # save a copy of the new set of points
         self.history.append(self.points.detach().clone().requires_grad_(False))
     

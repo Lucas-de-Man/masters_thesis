@@ -1,0 +1,7 @@
+results/
+results_done/
+plots/
+literature/
+.venv
+__pycache__
+*.pyc

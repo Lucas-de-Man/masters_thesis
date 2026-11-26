@@ -12,7 +12,7 @@ class Gramacy:
         self.cite = 'Gramacy et al., 2016'
 
     def __call__(self, x):
-        result = torch.empty((x.shape[0], 3))
+        result = torch.empty((x.shape[0], 1 + self.n_constraints))
         x0, x1 = x[:, 0], x[:, 1]
         result[:, 0] = x0 + x1
         result[:, 1] = x0 + 2 * x1 + torch.sin(2 * torch.pi * (x0 ** 2 - 2 * x1)) / 2 - 1.5
