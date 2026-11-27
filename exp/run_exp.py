@@ -22,8 +22,10 @@ torch.random.manual_seed(2024)
 seeds = torch.randint(0, 999999, size=(10,), dtype=int).tolist()
 steps = 200
 noise_func = 'noise_vector'
+n_initial_samples = 10
+noise_stds = 0.8
 
-for k in ['cbeam']:
+for k in ['LSQ_Function']:
     tp = MaxNormer(test_functions[k]())
     replace_chars = " \\/"
     valid_name = tp.name
@@ -43,21 +45,25 @@ for k in ['cbeam']:
         if os.path.exists(save_name):
             continue
 
-        results = {'test_function': tp.name, 'seed': seed}
+        results = {
+            'test_function': tp.name,
+            'seed': seed,
+            'n_initial_samples': n_initial_samples,
+            'noise_stds': noise_stds,
+            'noise_function': noise_func,
+            'normalize_inputs': True
+        }
 
-        start = time.time()
-        test = NewtonSamplerExp(tp, noise_stds=0.8, reduce_mem_fac=16, noise_function=noise_func, normalize_inputs=True, seed=seed, device=torch.cuda.current_device())
+        start = time.process_time()
+        test = NewtonSamplerExp(tp, noise_stds=noise_stds, n_sampled_points=n_initial_samples,
+                                noise_function=noise_func, normalize_inputs=True, seed=seed, device=torch.cuda.current_device())
         for i in range(steps):
             if i % 50 == 0:
                 print(f'exp. nr. {exp_nr}, step {i}/{steps} for {tp.name}')
             test.full_loop()
-        results['time_elapsed'] = time.time() - start
-        #results['x_points'] = test.surrogate.x_points.cpu().numpy()
-        results['feasable'] = torch.all(test.surrogate.y_points[:, 1:] >= 0, dim=-1).cpu().numpy()
-        results['y_points'] = test.surrogate.y_points[:, 0].cpu().numpy()
+        results['time_elapsed'] = time.process_time() - start
+        results['x_points'] = test.surrogate.x_points.cpu().detach()
 
-        #with open(save_name, 'wb') as f:
-        #    pickle.dump(test, f)
         with open(save_name, 'wb') as f:
             pickle.dump(results, f)
 

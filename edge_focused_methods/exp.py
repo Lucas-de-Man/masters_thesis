@@ -68,7 +68,7 @@ class Exp(NoisyNewtonSampler):
 
 if __name__ == '__main__':
     from test_functions import *
-    from visualisation.plot_functions import *
+    from visualisation.plot_results import *
     import pickle
     import os
     import warnings

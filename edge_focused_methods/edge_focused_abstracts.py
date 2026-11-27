@@ -50,6 +50,7 @@ class BOEFA(EFA):
             lim = torch.tensor([[0, 1]] * self.dims, dtype=self.dtype, device=self.device)
         self.lim = lim
         self.seed = seed
+        torch.random.manual_seed(seed)
         # more complex setup, don't know of a cleaner way to do it then here
         self.sampler = sampler(d=self.dims, seed=self.seed)
         initial_samples = torch.tensor(self.sampler.random(self.n_sampled_points), dtype=self.dtype, device=self.device)

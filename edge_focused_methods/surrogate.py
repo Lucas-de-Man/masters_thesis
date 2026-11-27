@@ -45,8 +45,8 @@ class Surrogate:
         self.model = model
 
     def add_observations(self, x, y):
-        self.x_points = torch.cat((self.x_points, x.to(self.x_points)), dim=0)
-        self.y_points = torch.cat((self.y_points, y.to(self.x_points)), dim=0)
+        self.x_points = torch.cat((self.x_points, x.view(-1, *self.x_points.shape[1:]).to(self.x_points)), dim=0)
+        self.y_points = torch.cat((self.y_points, y.view(-1, *self.y_points.shape[1:]).to(self.y_points)), dim=0)
         self.update_model()
 
     def mean_and_variance(self, x):

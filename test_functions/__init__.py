@@ -12,23 +12,23 @@ test_functions = {
     # synthetic
 
     # 2D
-    'lsq': LSQ,
+    'LSQ_Function': LSQ,
     #'lsq-shift': LSQShift,
-    'sim': Simionescu,
+    'Simionescu_Function': Simionescu,
     #'sim-shift': SimonescuShift,
-    'tow': Townsend,
+    'Townsend_Function': Townsend,
     #'tow-shift': TownsendShift,
 
     # real-world
 
     # 2D
-    '3bar': ThreeBarTrussDesign,
+    'Three_Bar_Truss_Design': ThreeBarTrussDesign,
 
     # 3D
-    'ten': TensionCompressionString,
+    'Tension_Compression_String_Design': TensionCompressionString,
 
     # 4D
-    'beam': WeldedBeamDesign,
+    'Welded_Beam_Design': WeldedBeamDesign,
     #'ves': VesselDesign,
     #'gas': GasTransmisionCompressor,
 
@@ -39,8 +39,8 @@ test_functions = {
     #'pla': PlanetaryGearTrain,
 
     # 10D
-    'rol': RollingElementBearing,
+    'Rolling_Element_Bearing_Design': RollingElementBearing,
 
     # 30D
-    'cbeam': CantileverBeamDesign,
+    'Cantilever_Beam_Design': CantileverBeamDesign
 }
