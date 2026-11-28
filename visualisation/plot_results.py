@@ -25,6 +25,8 @@ def results_plot(root, alg, min_value, nr, ax):
     all_scores = np.array(all_scores)
     all_scores[np.isinf(all_scores)] = min_value
     means, stds = -np.mean(all_scores, axis=0), np.std(all_scores, axis=0)
+    ax = plt.subplot()
+    ax.hlines(-tf.optimum, 0, means.shape[0], colors='black', linestyles='--')
     ax.plot(means, color=f'C{nr}', label=alg)
     ax.fill_between(np.arange(0, len(stds)), means - stds, means + stds, color=f'C{nr}', alpha=0.25)
 
