@@ -23,6 +23,8 @@ if __name__ == '__main__':
                         help="Indicates what test function(s) to run, * indicates all")
     parser.add_argument('--results_path', type=str, default='results', help="Path to the folder the results will be saved in")
     parser.add_argument("--seed", default=2024, help="The seed to use for the experiment")
+    parser.add_argument("--reduce_mem_fac", default=1, type=int,
+                        help="Slices tensors into reduce_mem_fac pieces to reduse peak memory usage at the cost of computational efficiency.")
     parser.add_argument("--noise_type", default='noise_vector', choices=['noise_vector', 'noise_vector_normalised'],
                         help="The type of noise to to add to the sampled points")
     parser.add_argument("--noise_stds", default=0.8, type=float, help="Magnitude of noise applied to the sampled points")
@@ -67,11 +69,12 @@ if __name__ == '__main__':
                 'n_initial_samples': n_initial_samples,
                 'noise_stds': args.noise_stds,
                 'noise_function': args.noise_type,
+                'reduce_mem_fac': args.reduce_mem_fac,
                 'normalize_inputs': True
             }
 
             start = time.process_time()
-            test = NewtonSamplerExp(tp, noise_stds=args.noise_stds, n_sampled_points=n_initial_samples,
+            test = NewtonSamplerExp(tp, noise_stds=args.noise_stds, n_sampled_points=n_initial_samples, reduce_mem_fac=args.reduce_mem_fac,
                                     noise_function=args.noise_type, normalize_inputs=True, seed=seed, device=torch.cuda.current_device())
             for i in range(steps):
                 if i % 50 == 0:

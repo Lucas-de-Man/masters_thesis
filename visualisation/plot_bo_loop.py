@@ -54,7 +54,7 @@ if __name__ == '__main__':
     parser.add_argument("--dont_show", action="store_true", help="Flag indicating plots should not be shown")
     # possible parameters to pass to the method
     parser.add_argument("--make_n_plots", default=-1, type=int, help="Number of plots per (function, algorithm) pair to show at a maximum. -1 will show all available")
-    parser.add_argument("--stride", default=10, type=int, help="Number of points that should be added to the surrugate at the time")
+    parser.add_argument("--stride", default=10, type=int, help="Number of points that should be added to the surrugate at a time")
     parser.add_argument("--resolution", default=50, type=int, help="Resolution of the plot made, a grid of resulution by resulution points is used")
     args = parser.parse_args()
 
@@ -87,13 +87,13 @@ if __name__ == '__main__':
                 plot_surrogate(surrogate, grid, args.resolution, ax, (0, 1))
                 ax.scatter(surrogate.x_points[:, 0], surrogate.x_points[:, 1], c='black', label='Existing Points')
                 ax.scatter(chosen[:, 0], chosen[:, 1], c='red', label='Chosen Points')
-                ax.set_title(f'{function} with {state_itter.i + 1} Points Chosen')
+                ax.set_title(f'{function} with {state_itter.i + args.stride} Points Chosen')
                 ax.legend()
                 if args.save:
                     root = f'{args.save_path}/{function}/{alg}'
                     if not os.path.exists(root):
                         os.makedirs(root)
-                    plt.savefig(f'{root}/{state_itter.i + 1}_points.{args.image_type}')
+                    plt.savefig(f'{root}/{state_itter.i + args.stride}_points.{args.image_type}')
                 if not args.dont_show:
                     plt.show()
                 else:
