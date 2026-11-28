@@ -6,6 +6,10 @@ from .rolling_element_bearing import *
 from .simionescu import *
 from .three_bar_truss_design import *
 from .welded_beam_design import *
+from .pressure_vessel_design import *
+from .gas_transmision_compressor import *
+from .speed_reducer_design import *
+from .planetary_gear_train import *
 
 test_functions = {
 
@@ -29,14 +33,14 @@ test_functions = {
 
     # 4D
     'Welded_Beam_Design': WeldedBeamDesign,
-    #'ves': VesselDesign,
-    #'gas': GasTransmisionCompressor,
+    'Pressure_Vessel_Design': PressureVesselDesign,
+    'Gas_Transmision_Compressor': GasTransmisionCompressor,
 
     # 7D
-    #'spe': SpeedReducerDesign,
+    'Speed_Reducer_Design': SpeedReducerDesign,
 
     # 9D
-    #'pla': PlanetaryGearTrain,
+    'Planetary_Gear_Train': PlanetaryGearTrain,
 
     # 10D
     'Rolling_Element_Bearing_Design': RollingElementBearing,

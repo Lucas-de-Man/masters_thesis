@@ -13,6 +13,7 @@ from scipy.stats.qmc import Sobol
 
 torch.random.manual_seed(2024)
 dtype = torch.double
+n_initial_samples = 10
 
 seeds = torch.randint(0, 999999, size=(10,), dtype=int).tolist()
 
@@ -24,12 +25,12 @@ for tf in test_functions.values():
     valid_name = function.name
     for c in replace_chars:
         valid_name = valid_name.replace(c, '_')
-    root = f'./results/{valid_name}/random'
+    root = f'./results_done/{valid_name}/random'
 
     if not os.path.exists(root):
         os.makedirs(root)
 
-    with open(f'./results/{valid_name}/function.pickle', 'wb') as f:
+    with open(f'./results_done/{valid_name}/function.pickle', 'wb') as f:
         pickle.dump(function, f)
     with open(f'{root}/seeds.pickle', 'wb') as f:
         pickle.dump(seeds, f)
@@ -39,7 +40,11 @@ for tf in test_functions.values():
         if os.path.exists(save_name):
             continue
         
-        results = {'test_function': function.name, 'seed': seed}
+        results = {
+            'test_function': function.name,
+            'seed': seed,
+            'n_initial_samples': n_initial_samples
+        }
 
         x_points = torch.empty((210, function.x_dim), dtype=dtype)
         sampler = Sobol(d=function.x_dim, seed=seed)
@@ -50,11 +55,8 @@ for tf in test_functions.values():
         x_points[:10] = torch.tensor(sampler.random(10), dtype=dtype)
         x_points[10:] = torch.rand((200, function.x_dim), dtype=dtype)
 
-        y_points = function(x_points)
-
         results['time_elapsed'] = time.time() - start
-        results['feasable'] = torch.all(y_points[:, 1:] >= 0, dim=-1).cpu().numpy()
-        results['y_points'] = y_points[:, 0].cpu().numpy()
+        results['x_points'] = x_points.cpu().detach()
 
         with open(save_name, 'wb') as f:
             pickle.dump(results, f)

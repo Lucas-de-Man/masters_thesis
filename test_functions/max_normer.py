@@ -9,6 +9,8 @@ class MaxNormer:
             self.optimum = -float(base_function._optimal_value)
         elif hasattr(base_function, '_optimizers'):
             self.optimum = float(self.__call__(self.to_norm(torch.tensor(base_function._optimizers)))[0, 0])
+        if hasattr(base_function, '_optimizers'):
+            self.optimizers = self.to_norm(torch.tensor(base_function._optimizers))
         self.name = base_function.name
         self.x_dim = base_function.dim
         # base functions don't provide the number of constraints, so we find it ourselves
