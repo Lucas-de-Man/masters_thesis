@@ -34,7 +34,7 @@ test_functions = {
     # 4D
     'Welded_Beam_Design': WeldedBeamDesign,
     'Pressure_Vessel_Design': PressureVesselDesign,
-    'Gas_Transmision_Compressor': GasTransmisionCompressor,
+    'Gas_Transmission_Compressor_Design': GasTransmisionCompressor,
 
     # 7D
     'Speed_Reducer_Design': SpeedReducerDesign,
