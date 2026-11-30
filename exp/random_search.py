@@ -25,12 +25,12 @@ for tf in test_functions.values():
     valid_name = function.name
     for c in replace_chars:
         valid_name = valid_name.replace(c, '_')
-    root = f'./results_done/{valid_name}/random'
+    root = f'./results/{valid_name}/random'
 
     if not os.path.exists(root):
         os.makedirs(root)
 
-    with open(f'./results_done/{valid_name}/function.pickle', 'wb') as f:
+    with open(f'./results/{valid_name}/function.pickle', 'wb') as f:
         pickle.dump(function, f)
     with open(f'{root}/seeds.pickle', 'wb') as f:
         pickle.dump(seeds, f)
