@@ -94,7 +94,9 @@ if __name__ == '__main__':
             results_plot(root=path, alg=alg, min_value=min_value, nr=i, ax=ax)
         ax.set_xlabel('Evaluations')
         ax.set_ylabel('Objective')
-        ax.set_title(tf)
+        with open(f'{path}/function.pickle', 'rb') as f:
+            tf_obj = pickle.load(f)
+        ax.set_title(f'{tf} ({tf_obj.x_dim}D)')
         ax.legend()
         if args.save:
             save_to = f'{args.save_path}/{tf}.png'
