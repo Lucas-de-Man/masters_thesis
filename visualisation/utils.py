@@ -1,3 +1,9 @@
+import os
+os.environ['OMP_NUM_THREADS'] = '1'
+import sys
+project_base_dir = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.append(project_base_dir)
+
 import matplotlib.pyplot as plt
 import torch
 import os
